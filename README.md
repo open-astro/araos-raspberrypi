@@ -1,6 +1,6 @@
 # OpenAstro for Raspberry Pi
 
-<img src="https://www.openastro.net/wp-content/uploads/2026/04/OpenAstro_logo.png" alt="OpenAstro logo" width="420">
+<img src="docs/araos-logo.png" alt="AraOS logo" width="240">
 
 OpenAstro OS for the **Raspberry Pi 3B+, 4, and 5**: a
 [Raspberry Pi OS Lite](https://www.raspberrypi.com/software/operating-systems/)
@@ -111,7 +111,7 @@ sudo build/build-openastro-image.sh 2026-06-18-raspios-trixie-arm64-lite.img.xz 
 
 ## Sibling projects
 
-- [openastro-orangepi4pro](https://github.com/open-astro/openastro-orangepi4pro)
+- [araos-orangepi-4pro-a733](https://github.com/open-astro/araos-orangepi-4pro-a733)
   - same OpenAstro layer for the Orange Pi 4 Pro (Allwinner A733).
 
 ## License
