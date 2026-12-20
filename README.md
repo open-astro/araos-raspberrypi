@@ -1,8 +1,8 @@
-# OpenAstro for Raspberry Pi
+# AraOS for Raspberry Pi
 
 <img src="docs/araos-logo.png" alt="AraOS logo" width="240">
 
-OpenAstro OS for the **Raspberry Pi 3B+, 4, and 5**: a
+AraOS for the **Raspberry Pi 3B+, 4, and 5**: a
 [Raspberry Pi OS Lite](https://www.raspberrypi.com/software/operating-systems/)
 (arm64, no GUI, Debian 13 "Trixie") based image with a WiFi access point and everything ready for
 [AlpacaBridge](https://github.com/open-astro/AlpacaBridge).
@@ -90,7 +90,7 @@ stays current with `sudo apt update && sudo apt upgrade`.
 ## Build the image yourself
 
 The release image is built from a stock Raspberry Pi OS Lite (arm64) image
-plus the OpenAstro layer. On an **aarch64** host (an arm64 Debian box, or a
+plus the AraOS layer. On an **aarch64** host (an arm64 Debian box, or a
 Pi itself - it's a native chroot, no emulation):
 
 ```bash
@@ -105,14 +105,14 @@ sudo build/build-openastro-image.sh 2026-06-18-raspios-trixie-arm64-lite.img.xz 
 - [`build/build-openastro-image.sh`](build/build-openastro-image.sh) - customizes
   the Raspberry Pi OS image in a chroot and produces a compressed, flashable
   `.img.xz`.
-- [`openastro/openastro-setup.sh`](openastro/openastro-setup.sh) - the OpenAstro
+- [`openastro/openastro-setup.sh`](openastro/openastro-setup.sh) - the AraOS
   layer (WiFi AP, baked-in credentials, ZWO udev rule). Idempotent; also
   runnable directly on a booted Raspberry Pi OS board.
 
 ## Sibling projects
 
 - [araos-orangepi-4pro-a733](https://github.com/open-astro/araos-orangepi-4pro-a733)
-  - same OpenAstro layer for the Orange Pi 4 Pro (Allwinner A733).
+  - same AraOS layer for the Orange Pi 4 Pro (Allwinner A733).
 
 ## License
 
