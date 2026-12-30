@@ -51,7 +51,7 @@ SD card - leave it in.
 |---------|-------|
 | Hostname | `openastro` (`openastro.local` via mDNS) |
 | Login | `astro` / `astro` - **change immediately:** `passwd` |
-| WiFi AP | `OpenAstro-XXXX` (5 GHz, ch 36), password `12345678` |
+| WiFi AP | `OpenAstro-XXXX` (2.4 GHz, ch 6), password `12345678` |
 | AP address | `172.24.1.1` (DHCP for clients) |
 | Ethernet | DHCP |
 
@@ -70,15 +70,25 @@ the same place each get a unique hotspot name.
   (OpenWrt and GL.iNet do; many routers do not).
 - **If you change the hostname**, use `<new-name>.local`.
 
-### Connect to your own network instead (optional)
+### WiFi: hotspot and your home network
 
-All networking is managed by NetworkManager. The hotspot runs on a dedicated
-virtual interface (`ap0`), concurrent with `wlan0` client mode, so joining
-your own network - from AlpacaBridge's WiFi card in the web portal, or with
-`nmcli` (`sudo nmcli dev wifi connect <SSID> password <pass>`) - does **not**
-take down the hotspot. (One radio, one channel: while connected as a client
-the hotspot follows the client network's channel.) You can also just use the
-ethernet port.
+**Can it do both at the same time? Yes.** The hotspot stays on when the
+board joins your own WiFi network.
+
+- **Join your network** from the WiFi card in AlpacaBridge's web page, or with
+  `sudo nmcli dev wifi connect <SSID> password <pass>`.
+- **The board is then reachable both ways**: `172.24.1.1` on the hotspot, and
+  `openastro.local` on your network.
+- **Both share one radio, so they also have to share one WiFi channel.** The
+  hotspot starts on 2.4 GHz channel 6. If the connection drops, especially on
+  a 5 GHz network, join your router's 2.4 GHz network instead or use Ethernet.
+- **Ethernet works alongside the hotspot** and is the most reliable choice.
+
+Joining a network with the hotspot on was tested on the Raspberry Pi 3B+, 4
+and 5 (2026-08-17).
+
+The hotspot runs on its own virtual interface (`ap0`) and your network on
+`wlan0`, both managed by NetworkManager.
 
 ## AlpacaBridge
 
